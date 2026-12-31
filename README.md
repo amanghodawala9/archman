@@ -69,6 +69,8 @@ by hand with **Publish a GitHub release** ticked.
 
 ## Layout
 
+[ARCHITECT.md](ARCHITECT.md) explains how it all works, from the build to the installed system.
+
 ```
 distro.conf          name and URL: change these to rebrand
 packages.x86_64      packages in every edition
