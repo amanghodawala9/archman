@@ -1,0 +1,11 @@
+configuration {
+    modi: "drun,window,run";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    display-drun: "Apps";
+    display-window: "Windows";
+    display-run: "Run";
+}
+@theme "theme"

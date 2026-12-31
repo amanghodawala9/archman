@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install @@DISTRO_NAME@@
+Comment=Install this system to your computer
+Exec=myarch-install
+Icon=system-software-install
+Categories=System;
+Keywords=installer;calamares;setup;

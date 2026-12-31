@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# myarch-screenshot [region|screen|edit]: saves to ~/Pictures/Screenshots and copies.
+set -euo pipefail
+dir="$(xdg-user-dir PICTURES)/Screenshots"
+mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "${1:-region}" in
+    screen) grim "$file" ;;
+    region) area="$(slurp)" || exit 0; grim -g "$area" "$file" ;;
+    edit)   area="$(slurp)" || exit 0; grim -g "$area" - | satty --filename - --output-filename "$file" --copy-command wl-copy; exit ;;
+    *)      echo "usage: myarch-screenshot [region|screen|edit]" >&2; exit 1 ;;
+esac
+wl-copy --type image/png < "$file"
+notify-send -a Screenshot -i "$file" "Screenshot saved" "Copied to the clipboard\n${file/#$HOME/\~}"

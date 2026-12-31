@@ -1,0 +1,14 @@
+{
+  "include": ["~/.config/waybar/modules.jsonc"],
+  "layer": "top", "position": "bottom", "height": 50, "margin-bottom": 14, "spacing": 0,
+  // Asking for less width than needed makes the bar shrink to its contents, like a dock.
+  "width": 10, "fixed-center": false,
+  "modules-left": [],
+  "modules-center": ["custom/menu", "custom/files", "custom/browser", "custom/terminal", "hyprland/workspaces", "clock", "pulseaudio", "network", "bluetooth", "battery", "tray", "custom/notifications", "custom/power"],
+  "modules-right": [],
+  "custom/files": { "format": "󰉋", "tooltip-format": "Files", "on-click": "thunar" },
+  "custom/browser": { "format": "󰈹", "tooltip-format": "Firefox", "on-click": "firefox" },
+  "custom/terminal": { "format": "󰆍", "tooltip-format": "Terminal", "on-click": "kitty" },
+  "clock": { "format": "{:%H:%M}" },
+  "pulseaudio": { "format": "{icon}", "tooltip-format": "Volume {volume}%" }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Initialize the pacman keyring in the live session
+ConditionPathExists=/run/archiso
+ConditionPathExists=!/etc/pacman.d/gnupg/trustdb.gpg
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/pacman-key --init
+ExecStart=/usr/bin/pacman-key --populate archlinux
+
+[Install]
+WantedBy=multi-user.target

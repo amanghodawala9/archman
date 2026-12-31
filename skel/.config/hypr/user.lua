@@ -1,0 +1,7 @@
+-- Your own Hyprland settings. Loaded last, so they override everything else.
+-- Examples:
+--
+-- hl.monitor({ output = "eDP-1", mode = "2560x1600@120", position = "0x0", scale = 1.6 })
+-- hl.config({ input = { kb_layout = "us,de", kb_options = "grp:alt_shift_toggle" } })
+-- hl.bind("SUPER + M", hl.dsp.exec_cmd("spotify"))
+-- hl.on("hyprland.start", function() hl.exec_cmd("steam -silent") end)

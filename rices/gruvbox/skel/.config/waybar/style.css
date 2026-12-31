@@ -1,0 +1,25 @@
+@import "colors.css";
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 14px; font-weight: bold; min-height: 0; border-radius: 0; }
+window#waybar { background: @mantle; color: @text; border-right: 3px solid @surface; }
+tooltip { background: @mantle; border: 2px solid @accent; }
+tooltip label { color: @text; }
+
+/* Custom modules do not stretch to the width of a vertical bar by themselves */
+#custom-menu, #custom-notifications, #custom-power { min-width: 44px; }
+#custom-menu { background: @accent; color: @mantle; font-size: 22px; padding: 8px 0; margin-bottom: 6px; }
+#workspaces button { color: @overlay; padding: 6px 0; border-left: 4px solid transparent; }
+#workspaces button:not(.empty) { color: @text; }
+#workspaces button.active { color: @yellow; background: @surface; border-left: 4px solid @yellow; }
+#workspaces button.urgent { color: @mantle; background: @red; }
+#workspaces button:hover { background: @surface; box-shadow: none; text-shadow: none; }
+#tray, #pulseaudio, #backlight, #network, #bluetooth, #battery, #custom-notifications { padding: 7px 0; }
+#pulseaudio { color: @blue; }
+#backlight { color: @yellow; font-size: 18px; }
+#network { color: @cyan; font-size: 18px; }
+#bluetooth { color: @blue; font-size: 18px; }
+#battery { color: @green; }
+#battery.warning { color: @yellow; }
+#battery.critical { color: @mantle; background: @red; }
+#custom-notifications { color: @magenta; font-size: 18px; }
+#clock { background: @yellow; color: @mantle; font-size: 17px; padding: 8px 0; margin-top: 6px; }
+#custom-power { background: @red; color: @mantle; font-size: 18px; padding: 8px 0; }

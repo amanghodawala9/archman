@@ -1,0 +1,5 @@
+* {
+    base: #@@BASE@@; mantle: #@@MANTLE@@; surface: #@@SURFACE@@; overlay: #@@OVERLAY@@;
+    muted: #@@MUTED@@; fg: #@@TEXT@@; accent: #@@ACCENT@@; accent2: #@@ACCENT2@@; red: #@@RED@@;
+    background-color: transparent; text-color: @fg;
+}

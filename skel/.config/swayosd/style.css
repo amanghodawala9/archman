@@ -1,0 +1,5 @@
+window#osd { background: alpha(#@@MANTLE@@, 0.92); border: 2px solid #@@ACCENT@@; border-radius: @@ROUNDING@@px; padding: 14px 20px; }
+window#osd image, window#osd label { color: #@@TEXT@@; }
+window#osd progressbar { min-height: 6px; background: transparent; }
+window#osd trough { min-height: 6px; background: #@@SURFACE@@; border-radius: 99px; border: none; }
+window#osd progress { min-height: 6px; background: #@@ACCENT@@; border-radius: 99px; border: none; }

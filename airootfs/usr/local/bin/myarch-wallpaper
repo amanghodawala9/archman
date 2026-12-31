@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# myarch-wallpaper restore       show the saved wallpaper (or the default)
+# myarch-wallpaper pick          choose one from ~/Pictures/Wallpapers
+# myarch-wallpaper set <file>    use this file
+state="${XDG_STATE_HOME:-$HOME/.local/state}/myarch/wallpaper"
+default=/usr/share/backgrounds/@@DISTRO_ID@@/wallpaper.jpg
+
+show() {
+    pkill -x -U "$UID" swaybg
+    setsid -f swaybg -m fill -i "$1" >/dev/null 2>&1
+}
+save() {
+    mkdir -p "${state%/*}"
+    ln -sfn "$(realpath "$1")" "$state"      # the lock screen follows this link too
+    show "$state"
+}
+
+case "${1:-}" in
+    restore) [[ -e "$state" ]] || { mkdir -p "${state%/*}"; ln -sfn "$default" "$state"; }; show "$state" ;;
+    set)     [[ -f "${2:-}" ]] || { echo "no such file: ${2:-}" >&2; exit 1; }; save "$2" ;;
+    pick)
+        dir="$(xdg-user-dir PICTURES)/Wallpapers"
+        mkdir -p "$dir"
+        name="$( { echo "Default"; find -L "$dir" -maxdepth 1 -type f \
+                   \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -printf '%f\n' | sort; } |
+                 rofi -dmenu -i -p "Wallpaper" -mesg "Add pictures to ${dir/#$HOME/\~}")" || exit 0
+        [[ "$name" == Default ]] && save "$default" || save "$dir/$name" ;;
+    *) sed -n '2,4s/^# //p' "$0"; exit 1 ;;
+esac

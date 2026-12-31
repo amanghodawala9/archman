@@ -1,0 +1,2 @@
+# Live medium only: removed by the installer.
+live ALL=(ALL:ALL) NOPASSWD: ALL

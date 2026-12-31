@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Run by the installer inside the new system (see /etc/calamares/settings.conf).
+#   prepare   turn the copied live image into a normal installation
+#   finish    drop the installer and anything else this computer has no use for
+set -euxo pipefail
+
+case "${1:-}" in
+prepare)
+    # Live-only configuration
+    rm -f /etc/mkinitcpio.conf.d/archiso.conf /etc/sudoers.d/00-live \
+        /etc/sddm.conf.d/zz-live.conf /etc/systemd/journald.conf.d/live.conf \
+        /etc/systemd/logind.conf.d/live.conf
+    systemctl disable myarch-live-keyring.service
+    rm -f /etc/systemd/system/myarch-live-keyring.service
+    userdel -rf live
+
+    # /boot is empty in the live image; the kernel package keeps a copy here.
+    kernels=(/usr/lib/modules/*/vmlinuz)
+    # dd, because cp, install and even cat clone the file on btrfs, holes and
+    # all (the installer's rsync leaves holes in place of zeroes). GRUB cannot
+    # read a btrfs file that ends in a hole: "premature end of file".
+    dd if="${kernels[0]}" of=/boot/vmlinuz-linux bs=1M conv=fsync
+    chmod 644 /boot/vmlinuz-linux
+    (( $(stat -c '%b * %B' /boot/vmlinuz-linux) >= $(stat -c %s /boot/vmlinuz-linux) ))
+    [[ -f /etc/mkinitcpio.d/linux.preset ]]
+    ;;
+finish)
+    remove=(calamares ckbcomp mkinitcpio-archiso syslinux memtest86+ memtest86+-efi edk2-shell)
+    case "$(systemd-detect-virt || true)" in
+        qemu | kvm) remove+=(virtualbox-guest-utils-nox open-vm-tools) ;;
+        oracle)     remove+=(qemu-guest-agent spice-vdagent open-vm-tools) ;;
+        vmware)     remove+=(qemu-guest-agent spice-vdagent virtualbox-guest-utils-nox) ;;
+        *)          remove+=(qemu-guest-agent spice-vdagent virtualbox-guest-utils-nox open-vm-tools) ;;
+    esac
+    systemctl disable vboxservice.service vmtoolsd.service vmware-vmblock-fuse.service || true
+    pacman -Rns --noconfirm "${remove[@]}"
+    systemctl enable vboxservice.service 2>/dev/null || true
+    systemctl enable vmtoolsd.service vmware-vmblock-fuse.service 2>/dev/null || true
+    rm -rf /etc/calamares /usr/local/bin/myarch-install /usr/share/applications/myarch-install.desktop
+
+    pacman-key --init
+    pacman-key --populate archlinux
+    rm -f /usr/local/lib/myarch/{finalize-build,target-setup}
+    ;;
+*)
+    echo "usage: target-setup prepare|finish" >&2
+    exit 1
+    ;;
+esac

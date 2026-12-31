@@ -1,0 +1,11 @@
+# The filesystem package owns /etc/os-release: put ours back after it updates.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+
+[Action]
+Description = Applying @@DISTRO_NAME@@ os-release...
+When = PostTransaction
+Exec = /usr/bin/install -Dm644 /usr/share/myarch/os-release /etc/os-release

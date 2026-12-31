@@ -1,0 +1,30 @@
+@import "colors.css";
+* { font-family: "Inter", "JetBrainsMono Nerd Font"; font-size: 13px; font-weight: 600; min-height: 0; }
+window#waybar { background: transparent; color: @text; }
+tooltip { background: @mantle; border: 1px solid @surface; border-radius: 12px; }
+tooltip label { color: @text; padding: 4px; }
+
+#custom-menu, #workspaces, #window, #clock, #tray, #status, #battery, #custom-notifications, #custom-power {
+  background: alpha(@base, 0.94); border-radius: 18px; padding: 0 14px;
+}
+#custom-menu { color: @accent; font-size: 17px; }
+#workspaces { padding: 0 6px; }
+#workspaces button { color: @overlay; padding: 0 5px; border-radius: 14px; transition: all 0.25s ease; }
+#workspaces button label { font-size: 11px; }
+#workspaces button:not(.empty) { color: @blue; }
+#workspaces button.active { color: @accent; padding: 0 9px; }
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover { background: @surface; box-shadow: none; text-shadow: none; }
+window#waybar.empty #window { background: transparent; }
+#window { color: @muted; font-weight: 500; }
+#clock { color: @text; }
+#pulseaudio { color: @blue; padding-right: 12px; }
+#network { color: @cyan; padding-right: 12px; font-size: 15px; }
+#bluetooth { color: @blue; padding-right: 12px; font-size: 15px; }
+#backlight { color: @yellow; padding-right: 12px; font-size: 15px; }
+#power-profiles-daemon { color: @green; font-size: 15px; }
+#battery { color: @green; }
+#battery.warning { color: @yellow; }
+#battery.critical { color: @red; }
+#custom-notifications { color: @magenta; font-size: 15px; }
+#custom-power { color: @red; font-size: 15px; }

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Started once by Hyprland at login (see ~/.config/hypr/hyprland.lua).
+# Your own startup programs belong in ~/.config/hypr/user.lua.
+
+dbus-update-activation-environment --systemd --all
+systemctl --user start hyprland-session.target 2>/dev/null
+systemctl --user start hyprpolkitagent.service swaync.service
+
+myarch-wallpaper restore &
+waybar &
+swayosd-server &
+hypridle &
+nm-applet --indicator &
+blueman-applet &
+wl-paste --type text --watch cliphist store &
+wl-paste --type image --watch cliphist store &
+xdg-user-dirs-update &
+
+if [[ -d /run/archiso ]]; then
+    # Live session: follow the keyboard layout picked in the installer, so
+    # passwords are typed with the layout the installed system will use.
+    (while inotifywait -qq -e close_write,moved_to,create /etc/X11/xorg.conf.d; do
+        sleep 0.3
+        hyprctl reload
+    done) &
+    myarch-install &
+elif [[ ! -e ~/.local/state/myarch/welcomed ]]; then
+    mkdir -p ~/.local/state/myarch && touch ~/.local/state/myarch/welcomed
+    (sleep 4; notify-send -a "@@DISTRO_NAME@@" -t 20000 "Welcome to @@DISTRO_NAME@@" \
+        "Super + Space opens apps, Super + Return a terminal.\nSuper + / lists every shortcut.") &
+fi

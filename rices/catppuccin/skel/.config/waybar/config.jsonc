@@ -1,0 +1,8 @@
+{
+  "include": ["~/.config/waybar/modules.jsonc"],
+  "layer": "top", "position": "top", "height": 36, "margin": "10 12 0 12", "spacing": 8,
+  "modules-left": ["custom/menu", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "group/status", "battery", "custom/notifications", "custom/power"],
+  "group/status": { "orientation": "horizontal", "modules": ["pulseaudio", "network", "bluetooth", "backlight", "power-profiles-daemon"] }
+}

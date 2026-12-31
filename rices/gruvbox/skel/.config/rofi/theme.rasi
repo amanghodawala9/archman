@@ -1,0 +1,14 @@
+@import "colors"
+* { font: "JetBrainsMono Nerd Font Bold 12"; }
+window { location: west; anchor: west; x-offset: 6px; width: 440px; background-color: @mantle; border: 3px; border-color: @accent; }
+mainbox { spacing: 0; }
+inputbar { background-color: @accent; padding: 12px 14px; spacing: 10px; children: [ prompt, entry ]; }
+prompt, entry { text-color: @mantle; }
+entry { placeholder: "..."; placeholder-color: @surface; }
+message { padding: 8px 14px; background-color: @surface; } textbox { text-color: @muted; }
+listview { columns: 1; lines: 16; spacing: 0; scrollbar: false; fixed-height: false; }
+element { padding: 8px 14px; spacing: 12px; }
+element alternate { background-color: @base; }
+element selected { background-color: #@@YELLOW@@; }
+element-icon { size: 22px; } element-text { vertical-align: 0.5; text-color: inherit; }
+element selected element-text, element-text selected { text-color: @mantle; }

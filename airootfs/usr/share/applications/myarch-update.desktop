@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Update system
+Comment=Update Arch, AUR and Flatpak packages
+Exec=myarch-update
+Icon=system-software-update
+Terminal=true
+Categories=System;

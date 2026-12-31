@@ -1,0 +1,25 @@
+@define-color base #@@BASE@@; @define-color mantle #@@MANTLE@@; @define-color surface #@@SURFACE@@; @define-color overlay #@@OVERLAY@@;
+@define-color muted #@@MUTED@@; @define-color text #@@TEXT@@; @define-color accent #@@ACCENT@@; @define-color red #@@RED@@;
+* { font-family: "Inter", "JetBrainsMono Nerd Font"; font-size: 14px; color: @text; }
+.control-center { background: alpha(@mantle, 0.92); border: 2px solid @surface; border-radius: @@ROUNDING@@px; padding: 10px; }
+.notification-row { background: transparent; outline: none; }
+.notification { background: @base; border: 2px solid @accent; border-radius: @@ROUNDING@@px; padding: 4px; margin: 6px; box-shadow: none; }
+.notification.critical { border-color: @red; }
+.notification.low { border-color: @surface; }
+.control-center .notification { border-color: @surface; }
+.notification-default-action, .notification-default-action:hover { background: transparent; border-radius: @@ROUNDING@@px; }
+.notification-action { background: @surface; border: none; border-radius: @@ROUNDING@@px; margin: 4px; }
+.notification-action:hover { background: @accent; color: @base; }
+.summary { font-weight: 700; } .body, .time { color: @muted; }
+.close-button { background: @surface; color: @text; border-radius: 99px; }
+.widget-title > label { font-size: 17px; font-weight: 700; }
+.widget-title > button { background: @surface; border: none; border-radius: @@ROUNDING@@px; padding: 4px 14px; }
+.widget-title > button:hover { background: @accent; color: @base; }
+.widget-dnd > switch { background: @surface; border: none; border-radius: 99px; }
+.widget-dnd > switch:checked { background: @accent; }
+.widget-volume, .widget-backlight, .widget-mpris-player { background: @base; border-radius: @@ROUNDING@@px; padding: 8px 12px; margin: 6px; }
+.widget-buttons-grid { background: transparent; padding: 2px; margin: 4px; }
+.widget-buttons-grid flowboxchild > button { background: @base; border: none; border-radius: @@ROUNDING@@px; padding: 12px; }
+.widget-buttons-grid flowboxchild > button label { font-size: 19px; color: @accent; }
+.widget-buttons-grid flowboxchild > button:hover { background: @surface; }
+scale trough { background: @surface; border-radius: 99px; } scale highlight { background: @accent; border-radius: 99px; }

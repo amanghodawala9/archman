@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Searchable list of every shortcut that has a description in the Hyprland config.
+hyprctl binds -j | jq -r '
+    def mods: . as $m | [
+        (if ($m / 64 | floor) % 2 == 1 then "Super" else empty end),
+        (if ($m /  4 | floor) % 2 == 1 then "Ctrl"  else empty end),
+        (if ($m /  8 | floor) % 2 == 1 then "Alt"   else empty end),
+        (if $m % 2 == 1 then "Shift" else empty end)];
+    .[] | select(.description != "") |
+    [((.modmask | mods) + [.key] | join(" + ")), .description] | @tsv' |
+    awk -F'\t' '{ printf "%-28s %s\n", $1, $2 }' |
+    rofi -dmenu -i -p "Shortcuts" -theme-str 'window { width: 760px; } listview { columns: 1; lines: 14; }' >/dev/null

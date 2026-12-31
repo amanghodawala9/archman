@@ -1,0 +1,62 @@
+// Module definitions shared by every edition. config.jsonc decides what goes where.
+{
+  "custom/menu": { "format": "󰣇", "tooltip-format": "Apps (Super + Space)", "on-click": "rofi -show drun", "on-click-right": "myarch-keys" },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "default": "󰝦", "active": "󰝥", "urgent": "󰀨" },
+    "persistent-workspaces": { "*": 5 }
+  },
+  "hyprland/window": { "max-length": 60, "separate-outputs": true, "icon": true, "icon-size": 16 },
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "format": { "today": "<b><u>{}</u></b>" } },
+    "actions": { "on-scroll-up": "shift_up", "on-scroll-down": "shift_down" }
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": { "headphone": "󰋋", "headset": "󰋎", "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol",
+    "on-click-right": "swayosd-client --output-volume mute-toggle",
+    "on-scroll-up": "swayosd-client --output-volume raise",
+    "on-scroll-down": "swayosd-client --output-volume lower"
+  },
+  "network": {
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤮",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "tooltip-format-disconnected": "Not connected",
+    "on-click": "myarch-wifi",
+    "on-click-right": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "󰂯", "format-connected": "󰂱", "format-disabled": "󰂲", "format-off": "󰂲", "format-no-controller": "",
+    "tooltip-format-connected": "{device_enumerate}", "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+  "backlight": { "format": "{icon}", "format-icons": ["󰃞", "󰃟", "󰃠"], "tooltip-format": "Brightness {percent}%",
+    "on-scroll-up": "swayosd-client --brightness raise", "on-scroll-down": "swayosd-client --brightness lower" },
+  "battery": {
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{timeTo}\n{power:.1f} W"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}", "tooltip-format": "Power profile: {profile}",
+    "format-icons": { "default": "󰾅", "performance": "󰓅", "balanced": "󰾅", "power-saver": "󰾆" }
+  },
+  "tray": { "icon-size": 16, "spacing": 10 },
+  "custom/notifications": {
+    "exec": "swaync-client -swb", "return-type": "json", "format": "{icon}", "tooltip": false, "escape": true,
+    "format-icons": { "none": "󰂚", "notification": "󱅫", "dnd-none": "󰂛", "dnd-notification": "󰂛", "default": "󰂚" },
+    "on-click": "swaync-client -t -sw", "on-click-right": "swaync-client -d -sw"
+  },
+  "custom/power": { "format": "󰐥", "tooltip-format": "Power menu (Super + Escape)", "on-click": "myarch-powermenu" }
+}

@@ -1,0 +1,13 @@
+@import "colors"
+* { font: "Inter 11"; }
+window { location: south; anchor: south; y-offset: -84px; width: 700px; background-color: #@@MANTLE@@b8; border: 1px; border-color: #@@OVERLAY@@aa; border-radius: 28px; padding: 22px; }
+mainbox { spacing: 18px; }
+inputbar { background-color: #@@OVERLAY@@55; border-radius: 22px; padding: 12px 20px; spacing: 12px; children: [ prompt, entry ]; }
+prompt { text-color: @accent; }
+entry { placeholder: "Search"; placeholder-color: @muted; }
+message { padding: 0 8px; } textbox { text-color: @muted; }
+listview { columns: 3; lines: 5; spacing: 10px; scrollbar: false; fixed-height: false; }
+element { padding: 12px 14px; spacing: 12px; border-radius: 18px; }
+element selected { background-color: #@@ACCENT@@33; border: 1px; border-color: #@@ACCENT@@88; }
+element-icon { size: 30px; } element-text { vertical-align: 0.5; text-color: inherit; }
+element selected element-text, element-text selected { text-color: @accent; }

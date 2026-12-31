@@ -1,0 +1,31 @@
+---
+componentName: myarch
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1080px,720px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName: "@@DISTRO_NAME@@ @@RICE_TITLE@@"
+    shortProductName: "@@DISTRO_NAME@@"
+    version: "@@ISO_VERSION@@"
+    shortVersion: "@@ISO_VERSION@@"
+    versionedName: "@@DISTRO_NAME@@ @@RICE_TITLE@@"
+    shortVersionedName: "@@DISTRO_NAME@@ @@ISO_VERSION@@"
+    bootloaderEntryName: "@@DISTRO_NAME@@"
+    productUrl: "@@DISTRO_URL@@"
+    supportUrl: "@@DISTRO_URL@@"
+    knownIssuesUrl: "@@DISTRO_URL@@/issues"
+images:
+    productIcon: "logo.svg"
+    productLogo: "logo.svg"
+    productWelcome: "welcome.jpg"
+style:
+    SidebarBackground: "#@@MANTLE@@"
+    SidebarText: "#@@MUTED@@"
+    SidebarTextCurrent: "#@@BASE@@"
+    SidebarBackgroundCurrent: "#@@ACCENT@@"
+slideshow: "show.qml"
+slideshowAPI: 2

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Toggle warmer screen colours.
+if pkill -x -U "$UID" hyprsunset; then
+    notify-send -a "Night light" -t 2000 "Night light off"
+else
+    setsid -f hyprsunset -t 4000 >/dev/null 2>&1
+    notify-send -a "Night light" -t 2000 "Night light on"
+fi

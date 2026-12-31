@@ -1,0 +1,10 @@
+# Runs once, while the ISO is built. finalize-build deletes this file.
+[Trigger]
+Operation = Install
+Type = Package
+Target = filesystem
+
+[Action]
+Description = Finalizing the @@DISTRO_NAME@@ image...
+When = PostTransaction
+Exec = /usr/bin/bash /usr/local/lib/myarch/finalize-build

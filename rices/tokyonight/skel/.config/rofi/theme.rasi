@@ -1,0 +1,13 @@
+@import "colors"
+* { font: "JetBrainsMono Nerd Font 11"; }
+window { width: 860px; background-color: #@@MANTLE@@e6; border: 1px; border-color: @accent; border-radius: 8px; }
+mainbox { children: [ inputbar, message, listview ]; }
+inputbar { background-image: url("/usr/share/backgrounds/@@DISTRO_ID@@/wallpaper.jpg", width); padding: 64px 40px 24px 40px; children: [ prompt, entry ]; }
+prompt { background-color: @accent; text-color: @base; padding: 11px 16px; border-radius: 6px 0 0 6px; }
+entry { background-color: #@@BASE@@ee; padding: 11px 16px; border-radius: 0 6px 6px 0; placeholder: "type to search"; placeholder-color: @overlay; }
+message { padding: 14px 20px 0 20px; } textbox { text-color: @muted; }
+listview { columns: 2; lines: 7; spacing: 6px; padding: 18px; scrollbar: false; fixed-height: false; }
+element { padding: 9px 12px; spacing: 12px; border-radius: 6px; border: 0 0 0 3px; border-color: transparent; }
+element selected { background-color: @surface; border-color: @accent2; }
+element-icon { size: 24px; } element-text { vertical-align: 0.5; text-color: inherit; }
+element selected element-text, element-text selected { text-color: @accent; }

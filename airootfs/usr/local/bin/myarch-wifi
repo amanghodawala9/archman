@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Pick a Wi-Fi network with rofi. NetworkManager remembers the password.
+state="$(nmcli -t radio wifi)"
+if [[ "$state" != enabled ]]; then
+    [[ "$(printf 'Turn Wi-Fi on\n' | rofi -dmenu -p "Wi-Fi is off")" ]] || exit 0
+    nmcli radio wifi on
+    sleep 3
+fi
+
+if ! nmcli -t -f TYPE device | grep -qx wifi; then
+    notify-send -a "Wi-Fi" "No Wi-Fi adapter found" "Wired networks connect on their own. For Broadcom BCM43xx cards, see the README."
+    exec nm-connection-editor
+fi
+
+# One line per network, strongest first; tabs separate the fields.
+mapfile -t networks < <(nmcli -t -e yes -f IN-USE,SIGNAL,SECURITY,SSID device wifi list --rescan auto |
+    sed 's/\\:/\x01/g' | awk -F: '$4 != "" && !seen[$4]++ { gsub("\x01", ":", $4); print $1 "\t" $2 "\t" $3 "\t" $4 }')
+[[ ${#networks[@]} -gt 0 ]] || { notify-send -a "Wi-Fi" "No networks found"; exit 0; }
+
+index="$(for line in "${networks[@]}"; do
+    awk -F'\t' '{ printf "%s %3d%%  %s%s\n", ($3 == "" || $3 == "--") ? "󰤨" : "󰤪", $2, $4, ($1 == "*") ? "  (connected)" : "" }' <<< "$line"
+done | rofi -dmenu -i -p "Wi-Fi" -format i)"
+[[ -n "$index" && "$index" -ge 0 ]] || exit 0
+
+line="${networks[$index]}"
+ssid="$(cut -f4 <<< "$line")"
+security="$(cut -f3 <<< "$line")"
+connected() { notify-send -a "Wi-Fi" "Connected to $ssid"; exit 0; }
+
+if nmcli -t -f NAME connection show | sed 's/\\:/:/g' | grep -qxF -- "$ssid"; then
+    nmcli connection up id "$ssid" && connected
+fi
+if [[ -z "$security" || "$security" == -- ]]; then
+    error="$(nmcli device wifi connect "$ssid" 2>&1)" && connected
+elif [[ "$security" == *802.1X* ]]; then
+    notify-send -a "Wi-Fi" "$ssid needs a username" "Add it under Wi-Fi in the window that opens."
+    exec nm-connection-editor
+else
+    password="$(rofi -dmenu -password -p "Password for $ssid" -theme-str 'listview { enabled: false; }')" || exit 0
+    # Read from stdin, so the password never shows up in the process list
+    error="$(printf '%s\n' "$password" | nmcli --ask device wifi connect "$ssid" 2>&1)" && connected
+    nmcli connection delete id "$ssid" >/dev/null 2>&1    # do not remember a wrong password
+fi
+notify-send -a "Wi-Fi" -u critical "Could not connect to $ssid" "$(sed -n 's/.*Error: //p' <<< "$error" | tail -n1)
+Check the password and try again."

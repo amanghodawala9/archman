@@ -1,0 +1,28 @@
+* { font-family: "Inter"; }
+QWidget { background-color: #@@BASE@@; color: #@@TEXT@@; }
+#sidebarApp, #sidebarApp QWidget { background-color: #@@MANTLE@@; }
+#sidebarMenuApp { background-color: #@@MANTLE@@; font-size: 14px; }
+QLabel, QCheckBox, QRadioButton { background: transparent; }
+QPushButton { background-color: #@@SURFACE@@; color: #@@TEXT@@; border: none; border-radius: 8px; padding: 9px 18px; min-height: 18px; }
+QPushButton:hover, QPushButton:focus { background-color: #@@ACCENT@@; color: #@@BASE@@; }
+QPushButton:disabled { color: #@@OVERLAY@@; background-color: #@@MANTLE@@; }
+QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit, QListView, QTreeView {
+    background-color: #@@MANTLE@@; color: #@@TEXT@@; border: 1px solid #@@SURFACE@@; border-radius: 8px; padding: 6px;
+    selection-background-color: #@@ACCENT@@; selection-color: #@@BASE@@;
+}
+QLineEdit:focus, QComboBox:focus { border-color: #@@ACCENT@@; }
+QComboBox::drop-down { border: none; width: 24px; }
+QComboBox QAbstractItemView { background-color: #@@MANTLE@@; color: #@@TEXT@@; selection-background-color: #@@ACCENT@@; selection-color: #@@BASE@@; }
+QListView::item:selected { background-color: #@@ACCENT@@; color: #@@BASE@@; }
+QProgressBar { background-color: #@@SURFACE@@; color: #@@TEXT@@; border: none; border-radius: 6px; text-align: center; min-height: 18px; }
+QProgressBar::chunk { background-color: #@@ACCENT@@; border-radius: 6px; }
+QScrollBar:vertical { background: transparent; width: 10px; }
+QScrollBar::handle:vertical { background: #@@OVERLAY@@; border-radius: 5px; min-height: 30px; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+QToolTip { background-color: #@@MANTLE@@; color: #@@TEXT@@; border: 1px solid #@@ACCENT@@; }
+QCheckBox, QRadioButton { spacing: 10px; }
+QCheckBox::indicator, QRadioButton::indicator { width: 16px; height: 16px; border: 2px solid #@@OVERLAY@@; background-color: #@@MANTLE@@; }
+QCheckBox::indicator { border-radius: 5px; }
+QRadioButton::indicator { border-radius: 10px; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover, QCheckBox:focus::indicator { border-color: #@@ACCENT@@; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked { background-color: #@@ACCENT@@; border-color: #@@ACCENT@@; }

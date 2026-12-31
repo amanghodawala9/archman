@@ -1,0 +1,11 @@
+{
+  "include": ["~/.config/waybar/modules.jsonc"],
+  "layer": "top", "position": "left", "width": 44, "spacing": 0,
+  "modules-left": ["custom/menu", "hyprland/workspaces"],
+  "modules-center": [],
+  "modules-right": ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "custom/notifications", "clock", "custom/power"],
+  "hyprland/workspaces": { "format": "{id}", "persistent-workspaces": { "*": 6 } },
+  "clock": { "format": "{:%H\n%M}" },
+  "pulseaudio": { "format": "{icon}\n{volume}", "format-bluetooth": "{icon}\n{volume}" },
+  "battery": { "format": "{icon}\n{capacity}", "format-charging": "󰂄\n{capacity}" }
+}

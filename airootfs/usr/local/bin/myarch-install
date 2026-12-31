@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Open the graphical installer (live session only).
+if [[ ! -d /run/archiso ]]; then
+    notify-send "Already installed" "The installer only runs from the live medium."
+    exit 1
+fi
+pgrep -x calamares >/dev/null && exit 0
+exec sudo env \
+    WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+    XDG_CURRENT_DESKTOP="$XDG_CURRENT_DESKTOP" XCURSOR_THEME="$XCURSOR_THEME" XCURSOR_SIZE="$XCURSOR_SIZE" \
+    QT_QPA_PLATFORM=wayland QT_QPA_PLATFORMTHEME=qt6ct XDG_CONFIG_HOME="$HOME/.config" \
+    calamares

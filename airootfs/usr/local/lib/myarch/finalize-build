@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Runs inside the image at the end of the package installation (pacman hook).
+# A hook failure does not stop pacman, so success is recorded in a stamp file
+# that build.sh and the tests look for.
+set -euxo pipefail
+
+rm -f /etc/pacman.d/hooks/zz-myarch-build.hook
+install -Dm644 /usr/share/myarch/mirrorlist /etc/pacman.d/mirrorlist
+
+# Locales: the installer generates the one you choose.
+sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+
+# Name resolution for *.local (printers and so on)
+sed -i '/^hosts:/ { /mdns/! s/ resolve/ mdns_minimal [NOTFOUND=return] resolve/ }' /etc/nsswitch.conf
+
+# mkarchiso pins timestamps (SOURCE_DATE_EPOCH), which makes fontconfig believe
+# the cache it wrote halfway through the installation is still current.
+fc-cache -sf
+
+dconf update
+gtk-update-icon-cache -qtf /usr/share/icons/hicolor || true
+
+# Services for the installed system and the live session alike
+systemctl enable \
+    NetworkManager.service ModemManager.service systemd-resolved.service \
+    systemd-timesyncd.service bluetooth.service avahi-daemon.service \
+    cups.socket power-profiles-daemon.service sddm.service \
+    fstrim.timer paccache.timer \
+    vboxservice.service vmtoolsd.service vmware-vmblock-fuse.service
+systemctl enable myarch-live-keyring.service
+systemctl set-default graphical.target
+
+# Sound works for every user
+systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service
+
+# Our own launcher (myarch-install.desktop) replaces this one
+rm -f /usr/share/applications/calamares.desktop
+
+# Live user (the installer removes it). Created here so /etc/skel is complete.
+useradd -m -c "Live session" -s /usr/bin/zsh -G wheel,video,audio,input,storage live
+passwd -d live
+passwd -l root
+
+touch /usr/share/myarch/finalized

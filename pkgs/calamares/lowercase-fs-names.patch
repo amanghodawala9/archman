@@ -1,0 +1,11 @@
+--- a/src/libcalamares/partition/FileSystem.cpp
++++ b/src/libcalamares/partition/FileSystem.cpp
+@@ -78,7 +78,7 @@
+     case FileSystem::Type::ReiserFS:
+         return QStringLiteral( "reiserfs" );
+     default:
+-        return FileSystem::nameForType( t, { QStringLiteral( "C" ) } );
++        return FileSystem::nameForType( t, { QStringLiteral( "C" ) } ).toLower();
+     }
+     QT_WARNING_POP
+ }

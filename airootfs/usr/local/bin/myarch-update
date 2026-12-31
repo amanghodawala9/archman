@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Update everything: Arch packages, AUR packages and Flatpaks.
+yay -Syu
+flatpak update
+read -rsn1 -p $'\nDone. Press any key to close.'

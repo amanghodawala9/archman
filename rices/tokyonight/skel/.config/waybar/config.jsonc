@@ -1,0 +1,11 @@
+{
+  "include": ["~/.config/waybar/modules.jsonc"],
+  "layer": "top", "position": "top", "height": 34, "spacing": 0,
+  "modules-left": ["custom/menu", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "pulseaudio", "network", "bluetooth", "backlight", "battery", "tray", "custom/notifications", "custom/power"],
+  "hyprland/workspaces": { "format": "{id}", "persistent-workspaces": { "*": 6 } },
+  "clock": { "format": "{:%H:%M:%S  //  %a %d}", "interval": 1 },
+  "cpu": { "format": "cpu {usage:02d}", "interval": 3, "on-click": "kitty btop" },
+  "memory": { "format": "mem {percentage:02d}", "interval": 5, "on-click": "kitty btop" }
+}
