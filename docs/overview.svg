@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 861 258" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>From source files to an installed system</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c7ae6"/></marker></defs>
+<rect width="100%" height="100%" rx="10" fill="#1e1e2e"/>
+<path d="M185 41.0H231" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M407 41.0H453" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M629 41.0H675" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M185 129.0H231" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M407 129.0H541.5V71" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M185 217.0H541.5V71" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M763.5 70V99" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<path d="M763.5 158V187" fill="none" stroke="#8c7ae6" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="12" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="97.5" y="37" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">Source files</text>
+<text x="97.5" y="56" text-anchor="middle" font-size="12.5" fill="#bac2de">rices, skel, airootfs</text>
+<rect x="232" y="12" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="319.5" y="37" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">archiso profile</text>
+<text x="319.5" y="56" text-anchor="middle" font-size="12.5" fill="#bac2de">made by build.sh</text>
+<rect x="454" y="12" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="541.5" y="37" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">mkarchiso</text>
+<text x="541.5" y="56" text-anchor="middle" font-size="12.5" fill="#bac2de">builds the image</text>
+<rect x="676" y="12" width="175" height="58" rx="8" fill="#45386b" stroke="#cba6f7"/>
+<text x="763.5" y="37" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">ISO</text>
+<text x="763.5" y="56" text-anchor="middle" font-size="12.5" fill="#bac2de">one per edition</text>
+<rect x="10" y="100" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="97.5" y="125" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">pkgs/</text>
+<text x="97.5" y="144" text-anchor="middle" font-size="12.5" fill="#bac2de">build recipes</text>
+<rect x="232" y="100" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="319.5" y="125" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">Local package repo</text>
+<text x="319.5" y="144" text-anchor="middle" font-size="12.5" fill="#bac2de">build-packages.sh</text>
+<rect x="676" y="100" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="763.5" y="125" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">Live session</text>
+<text x="763.5" y="144" text-anchor="middle" font-size="12.5" fill="#bac2de">boot from USB</text>
+<rect x="10" y="188" width="175" height="58" rx="8" fill="#313244" stroke="#585b70"/>
+<text x="97.5" y="213" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">Arch repositories</text>
+<text x="97.5" y="232" text-anchor="middle" font-size="12.5" fill="#bac2de">all other packages</text>
+<rect x="676" y="188" width="175" height="58" rx="8" fill="#45386b" stroke="#cba6f7"/>
+<text x="763.5" y="213" text-anchor="middle" font-size="15" font-weight="600" fill="#cdd6f4">Installed system</text>
+<text x="763.5" y="232" text-anchor="middle" font-size="12.5" fill="#bac2de">copied by Calamares</text>
+</svg>

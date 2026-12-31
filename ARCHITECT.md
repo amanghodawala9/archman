@@ -3,21 +3,22 @@
 How the project works, from source files to an installed computer. For installing and
 everyday use, read [README.md](README.md).
 
-**Contents:**
-[1. The idea](#1-the-idea) ·
-[2. Directory map](#2-directory-map) ·
-[3. Building an ISO](#3-building-an-iso) ·
-[4. Templates and editions](#4-templates-and-editions) ·
-[5. Packages](#5-packages) ·
-[6. The live session](#6-the-live-session) ·
-[7. The installer](#7-the-installer) ·
-[8. The installed system](#8-the-installed-system) ·
-[9. The desktop](#9-the-desktop) ·
-[10. GitHub Actions](#10-github-actions) ·
-[11. How to change things](#11-how-to-change-things) ·
-[12. Debugging](#12-debugging) ·
-[13. Pitfalls and why the code looks that way](#13-pitfalls-and-why-the-code-looks-that-way) ·
-[14. Limits and test status](#14-limits-and-test-status)
+## Contents
+
+- [1. The idea](#1-the-idea)
+- [2. Directory map](#2-directory-map)
+- [3. Building an ISO](#3-building-an-iso)
+- [4. Templates and editions](#4-templates-and-editions)
+- [5. Packages](#5-packages)
+- [6. The live session](#6-the-live-session)
+- [7. The installer](#7-the-installer)
+- [8. The installed system](#8-the-installed-system)
+- [9. The desktop](#9-the-desktop)
+- [10. GitHub Actions](#10-github-actions)
+- [11. How to change things](#11-how-to-change-things)
+- [12. Debugging](#12-debugging)
+- [13. Pitfalls and why the code looks that way](#13-pitfalls-and-why-the-code-looks-that-way)
+- [14. Limits and test status](#14-limits-and-test-status)
 
 ## 1. The idea
 
@@ -35,17 +36,7 @@ Four rules explain most of the design:
 4. **Users' files belong to users.** Desktop config is copied into each home directory when
    the account is created. System updates never overwrite it.
 
-```mermaid
-flowchart LR
-    A[Source files] -->|build.sh| B[archiso profile]
-    P["pkgs/ recipes"] -->|build-packages.sh| R[(Local pacman repo)]
-    B --> M[mkarchiso]
-    R --> M
-    X[(Arch repositories)] --> M
-    M --> I[ISO]
-    I -->|boot| L[Live session]
-    L -->|Calamares| D[Installed system]
-```
+![Diagram: source files and packages go through mkarchiso into an ISO, which boots a live session and installs the system](docs/overview.svg)
 
 ### Main components
 
@@ -66,17 +57,23 @@ flowchart LR
 |---|---|---|
 | `distro.conf` | Name, ID and URL | Template variables |
 | `packages.x86_64` | Packages in every edition | Installed into the image |
+| `docs/` | Diagrams for this document | Not in the ISO |
 | `rices/<edition>/` | Palette, wallpaper, bar, menu and window look | Template variables, `/etc/skel` |
 | `skel/` | Desktop config shared by all editions | `/etc/skel`, then each user's home |
 | `airootfs/` | System files: services, installer, login theme, commands | `/` |
 | `profile/` | archiso profile: boot menus, build-time pacman config | The ISO itself |
 | `pkgs/` | Build recipes for packages Arch does not ship | Local pacman repo |
-| `build.sh` | Renders one edition and runs `mkarchiso` | |
-| `scripts/build-packages.sh` | Builds `pkgs/` into a local repo | |
-| `scripts/container-build.sh` | Runs a full build in an Arch container | |
-| `scripts/check.sh` | Fast checks without building an ISO | |
-| `scripts/wallpapers.py` | Draws the wallpapers from the palettes | `rices/*/wallpaper.jpg` |
-| `.github/workflows/build.yml` | Builds and releases on GitHub | |
+
+**Scripts**
+
+| Script | What it does |
+|---|---|
+| `build.sh` | Renders one edition and runs `mkarchiso` |
+| `scripts/build-packages.sh` | Builds `pkgs/` into a local repo |
+| `scripts/container-build.sh` | Runs a full build in an Arch container |
+| `scripts/check.sh` | Fast checks without building an ISO |
+| `scripts/wallpapers.py` | Draws the wallpapers from the palettes |
+| `.github/workflows/build.yml` | Builds and releases on GitHub |
 
 `repo/`, `work/` and `out/` are build output and are ignored by git.
 
@@ -211,20 +208,7 @@ from the AUR.
 
 ## 6. The live session
 
-```mermaid
-flowchart TD
-    A[Firmware] --> B{Boot mode}
-    B -->|BIOS| C[syslinux menu]
-    B -->|UEFI| D[systemd-boot menu]
-    C --> E[Kernel and archiso initramfs]
-    D --> E
-    E --> F[Squashfs with a RAM overlay]
-    F --> G[SDDM logs in as live]
-    G --> H[Hyprland]
-    H --> I[archman-autostart]
-    I --> J[Bar, notifications, applets]
-    I --> K[Installer opens]
-```
+![Diagram: firmware, boot menu, kernel, root filesystem, SDDM, Hyprland, archman-autostart, desktop with installer](docs/live-boot.svg)
 
 Both boot menus offer the same three ways to start: normal, **safe graphics** (`nomodeset`) and
 **copy to RAM**, plus a memory test. The BIOS menu has a few extra tools.
@@ -300,7 +284,6 @@ it once. It uses LUKS1 because GRUB cannot unlock every LUKS2 setup.
 | Boot | GRUB with a 3-second menu. It looks for other systems such as Windows |
 | Network | NetworkManager, with systemd-resolved for DNS and Avahi for `.local` names |
 | Sound | PipeWire, replacing PulseAudio and JACK, started for each user on demand |
-| Printing | CUPS, started on demand |
 | Maintenance | Weekly SSD trim and package cache cleanup |
 | Repositories | `core`, `extra` and `multilib` |
 | Settings | `sysctl.d/99-archman.conf` tunes memory for zram and raises a limit some games need |
@@ -373,12 +356,7 @@ Personal shell settings go in `~/.zshrc.local`.
 
 ## 10. GitHub Actions
 
-```mermaid
-flowchart LR
-    C[check] --> I
-    P[packages] --> I["iso (one job per edition)"]
-    I --> R[release]
-```
+![Diagram: check and packages run first, then one iso job per edition, then release](docs/workflow.svg)
 
 | Job | What it does |
 |---|---|
@@ -486,5 +464,5 @@ Each of these was a real bug or build failure. Read this before simplifying the 
 
 - Any real hardware.
 - Installing next to another system, manual partitioning, XFS, and swap options.
-- Bluetooth, suspend, printing and keyboard layouts other than US.
+- Bluetooth, suspend and keyboard layouts other than US.
 - The safe graphics and copy-to-RAM boot entries.
