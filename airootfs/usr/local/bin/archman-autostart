@@ -6,7 +6,7 @@ dbus-update-activation-environment --systemd --all
 systemctl --user start hyprland-session.target 2>/dev/null
 systemctl --user start hyprpolkitagent.service swaync.service
 
-myarch-wallpaper restore &
+archman-wallpaper restore &
 waybar &
 swayosd-server &
 hypridle &
@@ -23,9 +23,9 @@ if [[ -d /run/archiso ]]; then
         sleep 0.3
         hyprctl reload
     done) &
-    myarch-install &
-elif [[ ! -e ~/.local/state/myarch/welcomed ]]; then
-    mkdir -p ~/.local/state/myarch && touch ~/.local/state/myarch/welcomed
+    archman-install &
+elif [[ ! -e ~/.local/state/archman/welcomed ]]; then
+    mkdir -p ~/.local/state/archman && touch ~/.local/state/archman/welcomed
     (sleep 4; notify-send -a "@@DISTRO_NAME@@" -t 20000 "Welcome to @@DISTRO_NAME@@" \
         "Super + Space opens apps, Super + Return a terminal.\nSuper + / lists every shortcut.") &
 fi

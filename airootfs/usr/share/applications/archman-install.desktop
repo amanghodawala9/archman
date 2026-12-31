@@ -2,7 +2,7 @@
 Type=Application
 Name=Install @@DISTRO_NAME@@
 Comment=Install this system to your computer
-Exec=myarch-install
+Exec=archman-install
 Icon=system-software-install
 Categories=System;
 Keywords=installer;calamares;setup;

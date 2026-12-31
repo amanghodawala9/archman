@@ -17,7 +17,7 @@ alias ls='eza --icons --group-directories-first'
 alias ll='eza -l --icons --git --group-directories-first'
 alias la='eza -la --icons --git --group-directories-first'
 alias cat='bat --paging=never --style=plain'
-alias update='myarch-update'
+alias update='archman-update'
 
 export PATH="$HOME/.local/bin:$PATH"
 source <(fzf --zsh)

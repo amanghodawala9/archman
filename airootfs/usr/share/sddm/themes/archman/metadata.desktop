@@ -6,6 +6,6 @@ Version=1.0
 License=MIT
 MainScript=Main.qml
 ConfigFile=theme.conf
-Theme-Id=myarch
+Theme-Id=archman
 Theme-API=2.0
 QtVersion=6

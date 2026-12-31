@@ -15,7 +15,7 @@ id builder &>/dev/null || useradd -m builder
 echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
 pacman -Syu --noconfirm --needed base-devel git
 
-build="$(mktemp -d /var/tmp/myarch-pkgs.XXXXXX)"
+build="$(mktemp -d /var/tmp/archman-pkgs.XXXXXX)"
 trap 'rm -rf "$build"' EXIT
 mkdir "$build/out"
 cp -R "$root"/pkgs/. "$build/"
@@ -38,6 +38,6 @@ for dir in "$root"/pkgs/*/; do
 done
 
 # Rebuild the database from scratch so it never lists packages that are gone.
-rm -f "$repo"/myarch.{db,files}*
-repo-add -q "$repo/myarch.db.tar.gz" "$repo"/*.pkg.tar.zst
+rm -f "$repo"/archman.{db,files}*
+repo-add -q "$repo/archman.db.tar.gz" "$repo"/*.pkg.tar.zst
 echo "==> Repo ready: $repo"

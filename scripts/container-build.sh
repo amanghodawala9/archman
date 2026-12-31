@@ -4,21 +4,21 @@
 #
 # Usage: scripts/container-build.sh <rice>... [--fast]     ("all" builds every edition)
 #
-# ISOs end up in ./out. Packages are cached in ~/.cache/myarch.
+# ISOs end up in ./out. Packages are cached in ~/.cache/archman.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 image=docker.io/library/archlinux:base-devel
 
-if [[ -z "${MYARCH_IN_CONTAINER:-}" ]]; then
+if [[ -z "${ARCHMAN_IN_CONTAINER:-}" ]]; then
     [[ $# -gt 0 ]] || { sed -n '2,7s/^# \{0,1\}//p' "$0"; exit 1; }
     engine="$(command -v podman || command -v docker)" || { echo "Install podman or docker first." >&2; exit 1; }
-    cache="${XDG_CACHE_HOME:-$HOME/.cache}/myarch"
+    cache="${XDG_CACHE_HOME:-$HOME/.cache}/archman"
     mkdir -p "$cache/pkg" "$cache/repo" "$cache/work" "$root/out"
     exec "$engine" run --rm --privileged \
         -v "$root:/src:ro" -v "$root/out:/out" -v "$cache/repo:/repo" -v "$cache/work:/work" \
-        -v "$cache/pkg:/var/cache/pacman/pkg" -e MYARCH_IN_CONTAINER=1 -e ISO_VERSION \
-        "${MYARCH_IMAGE:-$image}" /src/scripts/container-build.sh "$@"
+        -v "$cache/pkg:/var/cache/pacman/pkg" -e ARCHMAN_IN_CONTAINER=1 -e ISO_VERSION \
+        "${ARCHMAN_IMAGE:-$image}" /src/scripts/container-build.sh "$@"
 fi
 
 # --- Inside the container ---

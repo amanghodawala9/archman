@@ -4,8 +4,8 @@
 # that build.sh and the tests look for.
 set -euxo pipefail
 
-rm -f /etc/pacman.d/hooks/zz-myarch-build.hook
-install -Dm644 /usr/share/myarch/mirrorlist /etc/pacman.d/mirrorlist
+rm -f /etc/pacman.d/hooks/zz-archman-build.hook
+install -Dm644 /usr/share/archman/mirrorlist /etc/pacman.d/mirrorlist
 
 # Locales: the installer generates the one you choose.
 sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
@@ -29,13 +29,13 @@ systemctl enable \
     cups.socket power-profiles-daemon.service sddm.service \
     fstrim.timer paccache.timer \
     vboxservice.service vmtoolsd.service vmware-vmblock-fuse.service
-systemctl enable myarch-live-keyring.service
+systemctl enable archman-live-keyring.service
 systemctl set-default graphical.target
 
 # Sound works for every user
 systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service
 
-# Our own launcher (myarch-install.desktop) replaces this one
+# Our own launcher (archman-install.desktop) replaces this one
 rm -f /usr/share/applications/calamares.desktop
 
 # Live user (the installer removes it). Created here so /etc/skel is complete.
@@ -43,4 +43,4 @@ useradd -m -c "Live session" -s /usr/bin/zsh -G wheel,video,audio,input,storage 
 passwd -d live
 passwd -l root
 
-touch /usr/share/myarch/finalized
+touch /usr/share/archman/finalized

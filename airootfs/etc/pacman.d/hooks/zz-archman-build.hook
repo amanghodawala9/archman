@@ -7,4 +7,4 @@ Target = filesystem
 [Action]
 Description = Finalizing the @@DISTRO_NAME@@ image...
 When = PostTransaction
-Exec = /usr/bin/bash /usr/local/lib/myarch/finalize-build
+Exec = /usr/bin/bash /usr/local/lib/archman/finalize-build

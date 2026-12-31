@@ -8,4 +8,4 @@ Target = filesystem
 [Action]
 Description = Applying @@DISTRO_NAME@@ os-release...
 When = PostTransaction
-Exec = /usr/bin/install -Dm644 /usr/share/myarch/os-release /etc/os-release
+Exec = /usr/bin/install -Dm644 /usr/share/archman/os-release /etc/os-release

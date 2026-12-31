@@ -1,6 +1,6 @@
 // Module definitions shared by every edition. config.jsonc decides what goes where.
 {
-  "custom/menu": { "format": "󰣇", "tooltip-format": "Apps (Super + Space)", "on-click": "rofi -show drun", "on-click-right": "myarch-keys" },
+  "custom/menu": { "format": "󰣇", "tooltip-format": "Apps (Super + Space)", "on-click": "rofi -show drun", "on-click-right": "archman-keys" },
   "hyprland/workspaces": {
     "format": "{icon}",
     "format-icons": { "default": "󰝦", "active": "󰝥", "urgent": "󰀨" },
@@ -31,7 +31,7 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
     "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
     "tooltip-format-disconnected": "Not connected",
-    "on-click": "myarch-wifi",
+    "on-click": "archman-wifi",
     "on-click-right": "nm-connection-editor"
   },
   "bluetooth": {
@@ -58,5 +58,5 @@
     "format-icons": { "none": "󰂚", "notification": "󱅫", "dnd-none": "󰂛", "dnd-notification": "󰂛", "default": "󰂚" },
     "on-click": "swaync-client -t -sw", "on-click-right": "swaync-client -d -sw"
   },
-  "custom/power": { "format": "󰐥", "tooltip-format": "Power menu (Super + Escape)", "on-click": "myarch-powermenu" }
+  "custom/power": { "format": "󰐥", "tooltip-format": "Power menu (Super + Escape)", "on-click": "archman-powermenu" }
 }

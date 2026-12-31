@@ -1,4 +1,4 @@
-# MyArch
+# Archman
 
 Arch Linux with Hyprland, set up and ready to use. Boot the ISO, click through a
 graphical installer, and you have a finished desktop. There are four editions, each with
@@ -15,7 +15,7 @@ its own look and its own ISO.
 
 1. Download an ISO from **Releases**, or from the latest **Build ISOs** run under **Actions**.
 2. Write it to a USB stick (this erases the stick):
-   `sudo dd if=myarch-….iso of=/dev/sdX bs=4M status=progress oflag=sync`.
+   `sudo dd if=archman-….iso of=/dev/sdX bs=4M status=progress oflag=sync`.
    Ventoy, balenaEtcher and Rufus (in DD mode) work too.
 3. Turn off Secure Boot in the firmware settings, then boot from the stick.
 4. The installer opens by itself. It works offline, with BIOS and UEFI, next to an existing

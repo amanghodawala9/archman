@@ -70,8 +70,8 @@ cp -R "$root"/airootfs/. "$tree/"
 cp -R "$root"/skel/. "$skel/"
 cp -R "$root/rices/$rice/skel/." "$skel/"      # edition files win over shared ones
 install -Dm644 "$root/rices/$rice/wallpaper.jpg" "$tree/usr/share/backgrounds/${vars[DISTRO_ID]}/wallpaper.jpg"
-install -Dm644 "$root/rices/$rice/wallpaper.jpg" "$tree/etc/calamares/branding/myarch/welcome.jpg"
-cp "$tree/usr/share/icons/hicolor/scalable/apps/myarch.svg" "$tree/etc/calamares/branding/myarch/logo.svg"
+install -Dm644 "$root/rices/$rice/wallpaper.jpg" "$tree/etc/calamares/branding/archman/welcome.jpg"
+cp "$tree/usr/share/icons/hicolor/scalable/apps/archman.svg" "$tree/etc/calamares/branding/archman/logo.svg"
 
 { cat "$root/packages.x86_64"
   [[ ! -f "$root/rices/$rice/packages" ]] || cat "$root/rices/$rice/packages"
@@ -93,7 +93,7 @@ fi
 [[ -z "${RENDER_ONLY:-}" ]] || { echo "==> Profile: $profile"; exit 0; }
 
 # --- Build -------------------------------------------------------------------
-[[ -f "$REPO_DIR/myarch.db" ]] || { echo "No package repo in $REPO_DIR: run scripts/build-packages.sh first." >&2; exit 1; }
+[[ -f "$REPO_DIR/archman.db" ]] || { echo "No package repo in $REPO_DIR: run scripts/build-packages.sh first." >&2; exit 1; }
 
 mkarchiso -v -r -w "$work/build" -o "$out" "$profile" 2>&1 | tee "$work/build.log"
 

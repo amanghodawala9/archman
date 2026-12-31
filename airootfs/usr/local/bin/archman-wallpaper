@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# myarch-wallpaper restore       show the saved wallpaper (or the default)
-# myarch-wallpaper pick          choose one from ~/Pictures/Wallpapers
-# myarch-wallpaper set <file>    use this file
-state="${XDG_STATE_HOME:-$HOME/.local/state}/myarch/wallpaper"
+# archman-wallpaper restore       show the saved wallpaper (or the default)
+# archman-wallpaper pick          choose one from ~/Pictures/Wallpapers
+# archman-wallpaper set <file>    use this file
+state="${XDG_STATE_HOME:-$HOME/.local/state}/archman/wallpaper"
 default=/usr/share/backgrounds/@@DISTRO_ID@@/wallpaper.jpg
 
 show() {

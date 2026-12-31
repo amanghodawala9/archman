@@ -10,4 +10,4 @@ HOME_URL="@@DISTRO_URL@@"
 DOCUMENTATION_URL="https://wiki.archlinux.org/"
 SUPPORT_URL="@@DISTRO_URL@@/issues"
 BUG_REPORT_URL="@@DISTRO_URL@@/issues"
-LOGO=myarch
+LOGO=archman

@@ -10,8 +10,8 @@ prepare)
     rm -f /etc/mkinitcpio.conf.d/archiso.conf /etc/sudoers.d/00-live \
         /etc/sddm.conf.d/zz-live.conf /etc/systemd/journald.conf.d/live.conf \
         /etc/systemd/logind.conf.d/live.conf
-    systemctl disable myarch-live-keyring.service
-    rm -f /etc/systemd/system/myarch-live-keyring.service
+    systemctl disable archman-live-keyring.service
+    rm -f /etc/systemd/system/archman-live-keyring.service
     userdel -rf live
 
     # /boot is empty in the live image; the kernel package keeps a copy here.
@@ -36,11 +36,11 @@ finish)
     pacman -Rns --noconfirm "${remove[@]}"
     systemctl enable vboxservice.service 2>/dev/null || true
     systemctl enable vmtoolsd.service vmware-vmblock-fuse.service 2>/dev/null || true
-    rm -rf /etc/calamares /usr/local/bin/myarch-install /usr/share/applications/myarch-install.desktop
+    rm -rf /etc/calamares /usr/local/bin/archman-install /usr/share/applications/archman-install.desktop
 
     pacman-key --init
     pacman-key --populate archlinux
-    rm -f /usr/local/lib/myarch/{finalize-build,target-setup}
+    rm -f /usr/local/lib/archman/{finalize-build,target-setup}
     ;;
 *)
     echo "usage: target-setup prepare|finish" >&2

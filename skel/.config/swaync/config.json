@@ -12,12 +12,12 @@
     "volume": { "label": "󰕾" },
     "backlight": { "label": "󰃠" },
     "buttons-grid": { "actions": [
-      { "label": "󰤨", "command": "myarch-wifi" },
+      { "label": "󰤨", "command": "archman-wifi" },
       { "label": "󰂯", "command": "blueman-manager" },
-      { "label": "󰖔", "command": "myarch-nightlight" },
-      { "label": "󰄀", "command": "myarch-screenshot region" },
-      { "label": "󰸉", "command": "myarch-wallpaper pick" },
-      { "label": "󰐥", "command": "myarch-powermenu" }
+      { "label": "󰖔", "command": "archman-nightlight" },
+      { "label": "󰄀", "command": "archman-screenshot region" },
+      { "label": "󰸉", "command": "archman-wallpaper pick" },
+      { "label": "󰐥", "command": "archman-powermenu" }
     ] }
   }
 }
