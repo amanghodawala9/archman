@@ -29,7 +29,7 @@ If the screen stays black, pick **safe graphics** in the boot menu.
 - **Wi-Fi and Bluetooth**: NetworkManager and BlueZ with a network menu in the bar.
   Firmware for Intel, Realtek, MediaTek, Atheros, Broadcom and Marvell is included.
 - **Graphics**: Intel, AMD and virtual machines. NVIDIA is not supported.
-- **Apps**: Firefox, Kitty, Thunar, mpv, image and PDF viewers, a text editor, printing, Flatpak.
+- **Apps**: Firefox, Kitty, Thunar, mpv, image and PDF viewers, a text editor, Flatpak.
 - **System**: Btrfs with compression, compressed swap in RAM, the Arch repositories with
   multilib, and `yay` for the AUR.
 

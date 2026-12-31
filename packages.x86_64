@@ -196,8 +196,6 @@ ripgrep
 fzf
 zoxide
 flatpak
-cups
-system-config-printer
 
 ## Virtual machine guests
 qemu-guest-agent

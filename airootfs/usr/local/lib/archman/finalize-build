@@ -12,7 +12,7 @@ sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
 locale-gen
 ln -sf /usr/share/zoneinfo/UTC /etc/localtime
 
-# Name resolution for *.local (printers and so on)
+# Name resolution for *.local
 sed -i '/^hosts:/ { /mdns/! s/ resolve/ mdns_minimal [NOTFOUND=return] resolve/ }' /etc/nsswitch.conf
 
 # mkarchiso pins timestamps (SOURCE_DATE_EPOCH), which makes fontconfig believe
@@ -26,7 +26,7 @@ gtk-update-icon-cache -qtf /usr/share/icons/hicolor || true
 systemctl enable \
     NetworkManager.service ModemManager.service systemd-resolved.service \
     systemd-timesyncd.service bluetooth.service avahi-daemon.service \
-    cups.socket power-profiles-daemon.service sddm.service \
+    power-profiles-daemon.service sddm.service \
     fstrim.timer paccache.timer \
     vboxservice.service vmtoolsd.service vmware-vmblock-fuse.service
 systemctl enable archman-live-keyring.service
