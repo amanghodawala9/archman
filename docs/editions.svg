@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" font-family="Inter,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Four editions, one shared base: what each edition changes and what they share</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c5cff"/></marker></defs>
+<rect width="1920" height="1080" fill="#0b1028"/>
+<text x="87" y="127.0" font-size="60" font-weight="700" fill="#ffffff" text-anchor="start">Four editions, one shared base</text>
+<text x="87" y="177.3" font-size="26" fill="#9aa6d6" text-anchor="start">An edition changes only its palette, its wallpaper and four config files. Everything else is shared.</text>
+<rect x="87" y="250" width="420" height="400" rx="16" fill="#141b3f"/>
+<rect x="111" y="274" width="64" height="8" rx="4" fill="#cba6f7"/>
+<text x="111" y="337.9" font-size="38" font-weight="700" fill="#ffffff" text-anchor="start">Mocha</text>
+<text x="111" y="368.0" font-size="20" fill="#9aa6d6" text-anchor="start">rices/catppuccin</text>
+<circle cx="131" cy="411" r="20" fill="#1e1e2e" stroke="#3a4378" stroke-width="2"/>
+<circle cx="183" cy="411" r="20" fill="#313244" stroke="#3a4378" stroke-width="2"/>
+<circle cx="235" cy="411" r="20" fill="#cba6f7" stroke="#3a4378" stroke-width="2"/>
+<circle cx="287" cy="411" r="20" fill="#89b4fa" stroke="#3a4378" stroke-width="2"/>
+<circle cx="339" cy="411" r="20" fill="#a6e3a1" stroke="#3a4378" stroke-width="2"/>
+<circle cx="391" cy="411" r="20" fill="#f9e2af" stroke="#3a4378" stroke-width="2"/>
+<text x="111" y="477.1" font-size="21" fill="#d5dbf5" text-anchor="start">Bar: floating pills, top</text>
+<text x="111" y="510.7" font-size="21" fill="#d5dbf5" text-anchor="start">Tiling: dwindle</text>
+<text x="111" y="544.2" font-size="21" fill="#d5dbf5" text-anchor="start">Corners: 14 px</text>
+<text x="111" y="577.9" font-size="21" fill="#d5dbf5" text-anchor="start">Blur: gentle</text>
+<text x="111" y="611.5" font-size="21" fill="#d5dbf5" text-anchor="start">Prompt: ❯</text>
+<rect x="527" y="250" width="420" height="400" rx="16" fill="#141b3f"/>
+<rect x="551" y="274" width="64" height="8" rx="4" fill="#7aa2f7"/>
+<text x="551" y="337.9" font-size="38" font-weight="700" fill="#ffffff" text-anchor="start">Neon</text>
+<text x="551" y="368.0" font-size="20" fill="#9aa6d6" text-anchor="start">rices/tokyonight</text>
+<circle cx="571" cy="411" r="20" fill="#1a1b26" stroke="#3a4378" stroke-width="2"/>
+<circle cx="623" cy="411" r="20" fill="#292e42" stroke="#3a4378" stroke-width="2"/>
+<circle cx="675" cy="411" r="20" fill="#7aa2f7" stroke="#3a4378" stroke-width="2"/>
+<circle cx="727" cy="411" r="20" fill="#bb9af7" stroke="#3a4378" stroke-width="2"/>
+<circle cx="779" cy="411" r="20" fill="#9ece6a" stroke="#3a4378" stroke-width="2"/>
+<circle cx="831" cy="411" r="20" fill="#e0af68" stroke="#3a4378" stroke-width="2"/>
+<text x="551" y="477.1" font-size="21" fill="#d5dbf5" text-anchor="start">Bar: full width, top</text>
+<text x="551" y="510.7" font-size="21" fill="#d5dbf5" text-anchor="start">Tiling: scrolling columns</text>
+<text x="551" y="544.2" font-size="21" fill="#d5dbf5" text-anchor="start">Corners: 8 px</text>
+<text x="551" y="577.9" font-size="21" fill="#d5dbf5" text-anchor="start">Blur: yes, with glow</text>
+<text x="551" y="611.5" font-size="21" fill="#d5dbf5" text-anchor="start">Prompt: λ</text>
+<rect x="967" y="250" width="420" height="400" rx="16" fill="#141b3f"/>
+<rect x="991" y="274" width="64" height="8" rx="4" fill="#fe8019"/>
+<text x="991" y="337.9" font-size="38" font-weight="700" fill="#ffffff" text-anchor="start">Retro</text>
+<text x="991" y="368.0" font-size="20" fill="#9aa6d6" text-anchor="start">rices/gruvbox</text>
+<circle cx="1011" cy="411" r="20" fill="#282828" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1063" cy="411" r="20" fill="#3c3836" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1115" cy="411" r="20" fill="#fe8019" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1167" cy="411" r="20" fill="#8ec07c" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1219" cy="411" r="20" fill="#b8bb26" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1271" cy="411" r="20" fill="#fabd2f" stroke="#3a4378" stroke-width="2"/>
+<text x="991" y="477.1" font-size="21" fill="#d5dbf5" text-anchor="start">Bar: sidebar, left</text>
+<text x="991" y="510.7" font-size="21" fill="#d5dbf5" text-anchor="start">Tiling: master and stack</text>
+<text x="991" y="544.2" font-size="21" fill="#d5dbf5" text-anchor="start">Corners: square</text>
+<text x="991" y="577.9" font-size="21" fill="#d5dbf5" text-anchor="start">Blur: none, light on old laptops</text>
+<text x="991" y="611.5" font-size="21" fill="#d5dbf5" text-anchor="start">Prompt: »</text>
+<rect x="1407" y="250" width="420" height="400" rx="16" fill="#141b3f"/>
+<rect x="1431" y="274" width="64" height="8" rx="4" fill="#ebbcba"/>
+<text x="1431" y="337.9" font-size="38" font-weight="700" fill="#ffffff" text-anchor="start">Rosewood</text>
+<text x="1431" y="368.0" font-size="20" fill="#9aa6d6" text-anchor="start">rices/rosepine</text>
+<circle cx="1451" cy="411" r="20" fill="#191724" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1503" cy="411" r="20" fill="#26233a" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1555" cy="411" r="20" fill="#ebbcba" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1607" cy="411" r="20" fill="#c4a7e7" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1659" cy="411" r="20" fill="#9ccfd8" stroke="#3a4378" stroke-width="2"/>
+<circle cx="1711" cy="411" r="20" fill="#f6c177" stroke="#3a4378" stroke-width="2"/>
+<text x="1431" y="477.1" font-size="21" fill="#d5dbf5" text-anchor="start">Bar: dock, bottom</text>
+<text x="1431" y="510.7" font-size="21" fill="#d5dbf5" text-anchor="start">Tiling: dwindle</text>
+<text x="1431" y="544.2" font-size="21" fill="#d5dbf5" text-anchor="start">Corners: 20 px</text>
+<text x="1431" y="577.9" font-size="21" fill="#d5dbf5" text-anchor="start">Blur: frosted glass</text>
+<text x="1431" y="611.5" font-size="21" fill="#d5dbf5" text-anchor="start">Prompt: ◆</text>
+<rect x="87" y="674" width="1740" height="250" rx="16" fill="#1b2350"/>
+<text x="117" y="727.4" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">Shared by every edition</text>
+<text x="117" y="766.0" font-size="20" fill="#d5dbf5" text-anchor="start">packages.x86_64: every package</text>
+<text x="117" y="796.0" font-size="20" fill="#d5dbf5" text-anchor="start">skel/: terminal, shell, GTK, Qt and app settings</text>
+<text x="117" y="826.0" font-size="20" fill="#d5dbf5" text-anchor="start">airootfs/: services, installer, login screen, commands</text>
+<text x="117" y="856.0" font-size="20" fill="#d5dbf5" text-anchor="start">profile/: boot menus and the archiso profile</text>
+<text x="977" y="727.4" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">Different in each edition</text>
+<text x="977" y="766.0" font-size="20" fill="#d5dbf5" text-anchor="start">theme.conf: palette, corners, font, prompt</text>
+<text x="977" y="796.0" font-size="20" fill="#d5dbf5" text-anchor="start">wallpaper.jpg</text>
+<text x="977" y="826.0" font-size="20" fill="#d5dbf5" text-anchor="start">hypr/theme.lua, rofi/theme.rasi</text>
+<text x="977" y="856.0" font-size="20" fill="#d5dbf5" text-anchor="start">waybar/config.jsonc and style.css</text>
+</svg>

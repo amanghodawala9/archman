@@ -69,7 +69,10 @@ by hand with **Publish a GitHub release** ticked.
 
 ## Layout
 
-[ARCHITECT.md](ARCHITECT.md) explains how it all works, from the build to the installed system.
+[ARCHITECT.md](ARCHITECT.md) explains how it all works, from the build to the installed system,
+with diagrams of each stage and a one-line description of every file.
+
+![Archman at a glance](docs/at-a-glance.svg)
 
 ```
 distro.conf          name and URL: change these to rebrand
@@ -81,6 +84,7 @@ pkgs/                packages Arch does not ship (Calamares, yay, cursor theme)
 profile/             archiso profile and boot menus
 build.sh             fills in the theme and runs mkarchiso
 scripts/check.sh     quick checks: shellcheck, Hyprland config, package names
+docs/                diagrams for ARCHITECT.md
 ```
 
 `@@KEY@@` in any file is replaced by the value from `theme.conf` or `distro.conf`.
